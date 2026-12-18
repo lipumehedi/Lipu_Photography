@@ -1,0 +1,26 @@
+{% extends 'studio/base.html' %}
+
+{% block title %}Gallery — Lipu Photography{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h1>Gallery</h1>
+    <div class="filter">
+        <a href="{% url 'studio:gallery' %}" class="{% if not selected_category %}active{% endif %}">All</a>
+        {% for category in categories %}
+            <a href="?category={{ category.id }}" class="{% if selected_category == category.id|stringformat:'s' %}active{% endif %}">{{ category.name }}</a>
+        {% endfor %}
+    </div>
+    <div class="photo-grid">
+        {% for photo in photos %}
+            <figure class="photo-card">
+                <img src="{{ photo.image.url }}" alt="{{ photo.title }}" class="lightbox-img">
+                <figcaption>{{ photo.title }}{% if photo.place %} — {{ photo.place }}{% endif %}</figcaption>
+            </figure>
+        {% empty %}
+            <p>No photos yet.</p>
+        {% endfor %}
+    </div>
+</section>
+<div id="lightbox" class="lightbox"><img id="lightbox-img" alt=""></div>
+{% endblock %}

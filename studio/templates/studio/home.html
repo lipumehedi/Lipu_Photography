@@ -1,0 +1,26 @@
+{% extends 'studio/base.html' %}
+
+{% block title %}Lipu Photography — Yokohama / Tokyo{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Lipu Photography</h1>
+    <p>Portrait, Couple, Wedding & Family photography in Yokohama / Tokyo.</p>
+    <a class="btn" href="{% url 'studio:gallery' %}">View Gallery</a>
+</section>
+
+<section class="section">
+    <h2>Featured Photos</h2>
+    <div class="photo-grid">
+        {% for photo in featured_photos %}
+            <figure class="photo-card">
+                <img src="{{ photo.image.url }}" alt="{{ photo.title }}" class="lightbox-img">
+                <figcaption>{{ photo.title }}{% if photo.place %} — {{ photo.place }}{% endif %}</figcaption>
+            </figure>
+        {% empty %}
+            <p>Photos coming soon.</p>
+        {% endfor %}
+    </div>
+</section>
+<div id="lightbox" class="lightbox"><img id="lightbox-img" alt=""></div>
+{% endblock %}
