@@ -1,0 +1,21 @@
+{% extends 'studio/base.html' %}
+{% block title %}Packages — Lipu Photography{% endblock %}
+{% block content %}
+<section class="section">
+    <h1>Packages & Price</h1>
+    <div class="photo-grid">
+        {% for package in packages %}
+            <div class="package-card">
+                <h2>{{ package.name }}</h2>
+                <p class="price">¥{{ package.price }}</p>
+                <p>{{ package.duration }}</p>
+                <p>{{ package.photos_count }} edited photos</p>
+                <p>{{ package.description }}</p>
+                <a class="btn" href="{% url 'studio:booking' %}">Book Now</a>
+            </div>
+        {% empty %}
+            <p>Packages coming soon.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

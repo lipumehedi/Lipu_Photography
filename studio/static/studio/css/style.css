@@ -22,3 +22,17 @@ body { font-family: Arial, sans-serif; background: #0b1220; color: #e8eef7; }
 .lightbox.open { display: flex; }
 .lightbox img { max-width: 92%; max-height: 92%; border-radius: 10px; }
 @media (max-width: 600px) { .hero h1 { font-size: 36px; } .header { flex-direction: column; gap: 10px; } }
+
+.package-card { background: #12233d; border-radius: 14px; padding: 28px; }
+.package-card h2 { margin-bottom: 12px; }
+.package-card p { color: #c9d8ee; margin-bottom: 10px; }
+.package-card .price { color: #f2b705; font-size: 32px; font-weight: bold; }
+.package-card .btn { display: inline-block; margin-top: 14px; }
+.booking-form { max-width: 560px; }
+.booking-form p { margin-bottom: 16px; }
+.booking-form label { display: block; margin-bottom: 6px; color: #c9d8ee; }
+.booking-form input, .booking-form select, .booking-form textarea {
+    width: 100%; padding: 12px; border-radius: 8px;
+    border: 1px solid #33507c; background: #12233d; color: #fff;
+}
+.booking-form button { border: none; cursor: pointer; }

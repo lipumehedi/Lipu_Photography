@@ -1,0 +1,12 @@
+{% extends 'studio/base.html' %}
+{% block title %}Booking — Lipu Photography{% endblock %}
+{% block content %}
+<section class="section">
+    <h1>Book a Shoot</h1>
+    <form method="post" class="booking-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Send Booking</button>
+    </form>
+</section>
+{% endblock %}
