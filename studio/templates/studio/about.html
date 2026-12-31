@@ -3,8 +3,24 @@
 {% block content %}
 <section class="section">
     <h1>About Lipu Photography</h1>
-    <p>Hello, I am Lipu, a photographer based in Yokohama, Japan.</p>
-    <p>I take Portrait, Couple, Wedding and Family photos in Yokohama and Tokyo.</p>
-    <p>Photos are delivered through an online gallery within 7 days.</p>
+    <div class="about-card">
+        <p class="about-lead">Hello, I am Lipu — a photographer based in Yokohama, Japan.</p>
+        <p>My love for photography started in my childhood. I did not have a professional camera then — I took photos with whatever mobile phone I had, capturing my family, my streets, and the small moments of everyday life. That habit never left me. What began as a childhood passion slowly became my craft.</p>
+        <p>Today, I photograph portraits, couples, weddings, families, travel and street moments across Yokohama and Tokyo. My style is natural and relaxed — I do not force stiff poses. I wait for real smiles, real light, and real emotion, so your photos feel like you.</p>
+        <p>Every shoot includes carefully edited photos delivered through a private online gallery within 7 days. Whether it is your first portrait, a couple session by the sea at Minato Mirai, or your wedding day, I will take care of your memories like my own.</p>
+        <div class="about-tags">
+            <span>Portrait</span><span>Couple</span><span>Wedding</span>
+            <span>Family</span><span>Travel</span><span>Street</span>
+        </div>
+        <div class="about-points">
+            <div><strong>Yokohama / Tokyo</strong><small>Shoot locations</small></div>
+            <div><strong>7 Days</strong><small>Online gallery delivery</small></div>
+            <div><strong>Natural Style</strong><small>Real smiles, real moments</small></div>
+        </div>
+        <div class="about-actions">
+            <a class="btn" href="{% url 'studio:booking' %}">Book a Shoot</a>
+            <a class="btn btn-outline" href="{% url 'studio:gallery' %}">View Gallery</a>
+        </div>
+    </div>
 </section>
 {% endblock %}
