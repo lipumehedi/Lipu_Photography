@@ -2,16 +2,21 @@
 {% block title %}Packages — Lipu Photography{% endblock %}
 {% block content %}
 <section class="section">
-    <h1>Packages & Price</h1>
+    <h1 class="fade-up">Packages &amp; Price</h1>
+    <p class="gallery-sub fade-up delay-1">Simple, honest pricing. Edited photos in a private online gallery within 7 days.</p>
     <div class="photo-grid">
         {% for package in packages %}
-            <div class="package-card">
+            <div class="package-card reveal {% if forloop.counter == 2 %}package-popular{% endif %}">
+                {% if forloop.counter == 2 %}<span class="popular-badge">Most Popular</span>{% endif %}
                 <h2>{{ package.name }}</h2>
                 <p class="price">¥{{ package.price }}</p>
-                <p>{{ package.duration }}</p>
-                <p>{{ package.photos_count }} edited photos</p>
-                <p>{{ package.description }}</p>
-                <a class="btn" href="{% url 'studio:booking' %}">Book Now</a>
+                <ul class="package-features">
+                    <li>{{ package.duration }}</li>
+                    <li>{{ package.photos_count }} edited photos</li>
+                    <li>Private online gallery in 7 days</li>
+                </ul>
+                <p class="package-desc">{{ package.description }}</p>
+                <a class="btn package-btn" href="{% url 'studio:booking' %}">Book Now</a>
             </div>
         {% empty %}
             <p>Packages coming soon.</p>
