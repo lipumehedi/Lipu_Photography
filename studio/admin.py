@@ -23,3 +23,7 @@ class PackageAdmin(admin.ModelAdmin):
 class BookingAdmin(admin.ModelAdmin):
     list_display = ["name", "package", "date", "status", "created_at"]
     list_filter = ["status"]
+
+admin.site.site_header = 'Lipu Photography'
+admin.site.site_title = 'Lipu Photography Admin'
+admin.site.index_title = 'Booking Dashboard'
