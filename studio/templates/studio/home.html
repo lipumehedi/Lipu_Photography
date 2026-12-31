@@ -1,19 +1,21 @@
 {% extends 'studio/base.html' %}
-
 {% block title %}Lipu Photography — Yokohama / Tokyo{% endblock %}
-
 {% block content %}
 <section class="hero">
-    <h1>Lipu Photography</h1>
-    <p>Portrait, Couple, Wedding & Family photography in Yokohama / Tokyo.</p>
-    <a class="btn" href="{% url 'studio:gallery' %}">View Gallery</a>
+    <p class="hero-badge fade-up">📸 Yokohama / Tokyo</p>
+    <h1 class="fade-up delay-1">Lipu Photography</h1>
+    <p class="hero-sub fade-up delay-2">Portrait, Couple, Wedding &amp; Family photography in Yokohama / Tokyo. Natural smiles, real moments, beautifully edited.</p>
+    <div class="hero-actions fade-up delay-3">
+        <a class="btn" href="{% url 'studio:booking' %}">Book a Shoot</a>
+        <a class="btn btn-outline" href="{% url 'studio:gallery' %}">View Gallery</a>
+    </div>
 </section>
 
 <section class="section">
-    <h2>Featured Photos</h2>
+    <h2 class="reveal">Featured Photos</h2>
     <div class="photo-grid">
         {% for photo in featured_photos %}
-            <figure class="photo-card">
+            <figure class="photo-card reveal">
                 <img src="{{ photo.image.url }}" alt="{{ photo.title }}" class="lightbox-img">
                 <figcaption>{{ photo.title }}{% if photo.place %} — {{ photo.place }}{% endif %}</figcaption>
             </figure>
